@@ -1,0 +1,100 @@
+/* MathScope v4.10 · ส่งผลทั้งสาย ปลดล็อก แก้ไข/ลบลิงก์หลักฐาน เกณฑ์ระดับคุณภาพ ภาพรวมการตั้งค่า */
+
+/* การ์ดส่งผลรายสาย */
+.v410-line-host:empty{display:none}
+.v410-line{margin-bottom:17px}
+.v410-line .card-head p b{font-weight:700}
+.v410-progress{height:8px;border-radius:99px;background:#e9eef6;overflow:hidden;margin:2px 0 10px}
+.v410-progress b{display:block;height:100%;background:linear-gradient(90deg,var(--teal,#0b9a91),var(--blue,#3154e9));border-radius:inherit}
+.v410-line .row-actions{margin:8px 0}
+.v410-req-note{margin:6px 0;font-size:12px;color:#8a5600;background:#fff4dc;border-radius:8px;padding:6px 10px}
+.td-sub.v410-req-note{display:inline-block;margin-top:4px}
+.v410-row-req td{background:#fffaf0}
+.v410-line td .btn{white-space:nowrap}
+.v410-locked{border-color:#c9d6ea;background:#f1f5fb;color:#2c4566}
+.v410-locked .row-actions{align-items:center}
+.v48-status-top .v410-line-host{flex-basis:100%;width:100%}
+
+/* หน้าประเมิน: เลือกระดับคุณภาพ */
+.v410-lv-pick{display:grid;gap:6px}
+.v410-lv-opt{display:grid;grid-template-columns:auto 38px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid #dfe7f1;border-radius:12px;background:#fff;cursor:pointer}
+.v410-lv-opt:hover{border-color:#9fbbed}
+.v410-lv-opt.is-on,.v410-lv-opt:has(input:checked){border-color:var(--blue,#3154e9);background:#f2f6ff;box-shadow:inset 0 0 0 1px var(--blue,#3154e9)}
+.v410-lv-opt.disabled{cursor:default;opacity:.85}
+.v410-lv-opt.disabled:hover{border-color:#dfe7f1}
+.v410-lv-opt input{width:18px;height:18px;margin:0;accent-color:var(--blue,#3154e9)}
+.v410-lv-score{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eef3fb;color:#27466e;font:800 16px Outfit,'IBM Plex Sans Thai',sans-serif}
+.v410-lv-opt.is-on .v410-lv-score,.v410-lv-opt:has(input:checked) .v410-lv-score{background:var(--blue,#3154e9);color:#fff}
+.v410-lv-text{display:grid;gap:2px;min-width:0}
+.v410-lv-text small{color:var(--muted);font-size:12px;line-height:1.5}
+.v410-lv-opt em{font-style:normal;font-size:12px;color:#40546e;white-space:nowrap}
+.v410-lv-pick .v49-linkbtn{justify-self:start;font-size:12px;margin-top:2px}
+
+/* ตัวสร้างเกณฑ์: ระดับคุณภาพ */
+.v410-levels{display:grid;gap:10px;padding:12px;border:1px solid #dfe7f1;border-radius:14px;background:#f8fbff}
+.v410-lv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v410-lv-head b{margin-right:auto}
+#rbLevelRows{display:grid;gap:8px}
+.v410-lv-row{display:grid;grid-template-columns:86px minmax(110px,160px) 1fr auto;gap:8px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.v410-lv-row label{font-size:11px}
+.v410-lv-row .btn{margin-bottom:2px}
+
+/* นักศึกษา: ลิงก์หลักฐาน */
+.v410-ev{display:grid;gap:7px}
+.v410-ev-actions{margin-top:2px}
+.v410-del{color:#b42318}
+.v410-del:hover{background:#fdeceb}
+.v410-ev-form{display:grid;gap:8px;padding:10px;border:1px dashed #c9d8ea;border-radius:12px;background:#fff}
+.v410-ev-form label{font-size:12px}
+.v410-ind summary{cursor:pointer;font-size:12px;font-weight:700;color:#40546e;padding:2px 0 6px}
+.v410-ind .check-list{margin-top:4px}
+.v410-lv-list li.is-on{font-weight:700;color:#05664f}
+.v410-sitem.has-ev .rubric-top{background:#f7fbff}
+
+/* บัญชีของฉัน: รูปลักษณ์ */
+.v410-brand{margin-top:17px}
+
+/* ภาพรวมการตั้งค่า */
+.v410-flow{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:flow}
+.v410-flow li{counter-increment:flow;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:99px;background:#f2f6fc;border:1px solid #dfe7f1;font-size:12px;font-weight:700;color:#314a66}
+.v410-flow li::before{content:counter(flow);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue,#3154e9);color:#fff;font:700 11px Outfit,sans-serif}
+.v410-flow li:not(:last-child)::after{content:'→';margin-left:5px;color:#8ba0b8}
+.v410-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;align-items:start}
+.v410-setup section{display:grid;gap:8px}
+.v410-setup h4{font-size:14px}
+.v410-terms{display:grid;gap:10px}
+.v410-term{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;display:grid;gap:8px}
+.v410-term.is-cur{border-color:#9fbbed;box-shadow:inset 0 0 0 1px #9fbbed}
+.v410-term header{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.v410-term header>div{display:grid;gap:2px;min-width:0}
+.v410-term ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.v410-off{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:8px 10px;border:1px solid #e3ebf5;border-radius:10px;background:#f9fbfe;font:inherit;font-size:13px;color:#203550;cursor:pointer}
+.v410-off:hover{border-color:#9fbbed;background:#f2f6ff}
+.v410-off.is-cur{border-color:var(--blue,#3154e9);background:#eef3ff;font-weight:700}
+.v410-off small{color:var(--muted);white-space:nowrap;font-weight:400}
+.v410-steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.v410-step{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.v410-step>div{min-width:0}
+.v410-step .small{margin-top:2px;line-height:1.55}
+.v410-dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eef2f7;color:#40546e;font:800 12px Outfit,'IBM Plex Sans Thai',sans-serif}
+.v410-step.is-done .v410-dot{background:#dff6ec;color:#05664f}
+.v410-step.is-warn{border-color:#f0d79c;background:#fffcf3}
+.v410-step.is-warn .v410-dot{background:#fff1d1;color:#8a5600}
+.v410-step .btn{white-space:nowrap}
+.v410-howto{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfcfe}
+.v410-howto summary{cursor:pointer;font-weight:700;font-size:13px;color:#203550}
+.v410-howto ol{margin:10px 0 4px;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.6}
+
+@media (max-width:980px){
+  .v410-setup{grid-template-columns:1fr}
+}
+@media (max-width:650px){
+  .v410-lv-opt{grid-template-columns:auto 34px 1fr}
+  .v410-lv-opt em{grid-column:3}
+  .v410-lv-row{grid-template-columns:1fr 1fr}
+  .v410-lv-row .v410-lv-desc{grid-column:1/-1}
+  .v410-step{grid-template-columns:30px 1fr}
+  .v410-step .btn{grid-column:2;justify-self:start}
+  .v410-flow li:not(:last-child)::after{display:none}
+  .v410-term header{flex-direction:column}
+}

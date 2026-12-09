@@ -1,0 +1,23 @@
+/* MathScope v4.13 · คำถามที่พบบ่อยที่ผู้ดูแลแก้ไขได้ */
+.v412-faq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.v412-faq-bar .small{flex:1;min-width:220px}
+.v412-faq .v412-faq-a{white-space:pre-line;overflow-wrap:anywhere}
+.v412-faq .v412-faq-a a{color:#1f63c6;text-decoration:underline}
+.v412-faq-who{margin-top:8px;font-size:12px;color:#7a8ea3}
+.v412-faq-edit{display:grid;gap:12px}
+.v412-faq-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.v412-faq-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px;border:1px solid #dae6f1;border-radius:12px;background:#fbfdff}
+.v412-faq-no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8f1fb;color:#24507f;font-weight:700;font-size:13px}
+.v412-faq-fields{display:grid;gap:8px;min-width:0}
+.v412-faq-label{display:grid;gap:4px;font-size:12px;font-weight:600;color:#4a5f77}
+.v412-faq-label input,.v412-faq-label textarea{width:100%;font:inherit;font-size:14px;font-weight:400}
+.v412-faq-label textarea{resize:vertical;min-height:72px;line-height:1.7}
+.v412-faq-roles{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.v412-check{display:inline-flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
+.v412-faq-tools{display:flex;flex-direction:column;gap:6px}
+.v412-faq-save{border-top:1px solid #e3ecf5;padding-top:12px}
+@media (max-width:650px){
+  .v412-faq-row{grid-template-columns:minmax(0,1fr);padding:10px}
+  .v412-faq-no{display:none}
+  .v412-faq-tools{flex-direction:row;flex-wrap:wrap}
+}

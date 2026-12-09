@@ -1,0 +1,83 @@
+# MathScope KSU · แบบ A: เซิร์ฟเวอร์นี้รับผู้ใช้เองที่พอร์ต 80/443
+#   mathscope = ตัวโปรแกรม · caddy = ทำ HTTPS อัตโนมัติแล้วส่งต่อให้โปรแกรม · backup = สำรองฐานข้อมูลอัตโนมัติทุกวัน
+# ถ้ามหาวิทยาลัยมี reverse proxy/HTTPS กลางอยู่แล้ว ใช้แบบ B (docker-compose.proxy.yml) ดู DEPLOY_TH.md
+# ก่อนรัน: คัดลอก .env.example เป็น .env แล้วกรอกค่า จากนั้น  docker compose up -d --build
+name: mathscope
+
+services:
+  mathscope:
+    build: .
+    image: mathscope-ksu:4.13
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      MATHSCOPE_ENV: production
+      MATHSCOPE_HOST: 0.0.0.0
+      MATHSCOPE_PORT: "8765"
+      MATHSCOPE_DB: /app/data/mathscope.db
+      MATHSCOPE_SECURE_COOKIE: "1"
+      # 127.0.0.1 และ localhost ใช้กับการตรวจสุขภาพภายในคอนเทนเนอร์เท่านั้น ผู้ใช้เข้าได้ทางโดเมนผ่าน Caddy
+      MATHSCOPE_ALLOWED_HOSTS: "${MATHSCOPE_DOMAIN:?ต้องตั้ง MATHSCOPE_DOMAIN ใน .env},localhost,127.0.0.1"
+      MATHSCOPE_ADMIN_PASSWORD: ${MATHSCOPE_ADMIN_PASSWORD:-}
+      MATHSCOPE_SESSION_HOURS: ${MATHSCOPE_SESSION_HOURS:-10}
+      # พอร์ตของโปรแกรมไม่ได้เปิดออกนอกเครื่อง มีเพียง Caddy ในเครือข่ายภายในของ compose ที่ส่งคำขอเข้ามา
+      # จึงเชื่อ X-Forwarded-For จาก Caddy ได้ (ระบบจะเห็น IP จริงของผู้ใช้)
+      MATHSCOPE_FORWARDED_IPS: "*"
+      MATHSCOPE_GUARD_IP_FACTOR: ${MATHSCOPE_GUARD_IP_FACTOR:-5}
+      TZ: Asia/Bangkok
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8765"
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backup:
+    build: .
+    image: mathscope-ksu:4.13
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - mathscope
+    command: ["backup-loop.sh"]
+    healthcheck:
+      disable: true
+    environment:
+      MATHSCOPE_DB: /app/data/mathscope.db
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+      BACKUP_EVERY_HOURS: ${BACKUP_EVERY_HOURS:-24}
+      TZ: Asia/Bangkok
+    volumes:
+      - ./data:/app/data
+    logging: *logging
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on:
+      - mathscope
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      MATHSCOPE_DOMAIN: ${MATHSCOPE_DOMAIN:?ต้องตั้ง MATHSCOPE_DOMAIN ใน .env}
+      MATHSCOPE_TLS: ${MATHSCOPE_TLS:?ต้องตั้ง MATHSCOPE_TLS ใน .env เป็นอีเมลผู้ดูแลหรือ internal}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      # ใช้ใบรับรองของมหาวิทยาลัยเอง: เอาเครื่องหมาย # ออกจากบรรทัดถัดไป แล้วตั้ง MATHSCOPE_TLS ตาม DEPLOY_TH.md
+      # - ./certs:/certs:ro
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,23 @@
+# ไฟล์ที่ไม่ต้องอยู่ในอิมเมจ (ข้อมูลจริง ค่าลับ เอกสาร และเครื่องมือฝั่งเครื่องพัฒนา)
+data/
+backups/
+certs/
+tests/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+.venv/
+.env
+*.db
+*.db-shm
+*.db-wal
+*.md
+*.pdf
+*.zip
+*.bat
+start_mac_linux.sh
+backup.sh
+check.sh
+make_docker_package.py
+docker-compose*.yml
+Caddyfile

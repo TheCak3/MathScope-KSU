@@ -1,0 +1,113 @@
+/* MathScope v4.8 · แผนที่ในระบบ สถานะการส่งงาน รหัสเข้าใช้งาน ล้างประวัติ ตราสัญลักษณ์ */
+
+/* โลโก้ในกรอบสัญลักษณ์ */
+.mark.has-logo{background:#fff!important;padding:3px;overflow:hidden;border:1px solid #ffffff55}
+.mark.has-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+
+/* ตัวเลขงานรอตรวจบนเมนู */
+.navbtn{position:relative}
+.nav-badge{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:20px;background:#f2b45a;color:#2d1d00;font:700 11px/20px Outfit,'IBM Plex Sans Thai',sans-serif;text-align:center;flex:none}
+
+/* แผนที่โซนในระบบ */
+.v48-zone{display:grid;gap:22px;margin-top:18px}
+.v48-zone .pub-mapcard{padding:18px}
+.v48-maptools{margin:-4px 0 14px}
+.v48-kpis{margin-bottom:4px}
+.v48-homecard #homeZone .pub-mapbox{border-radius:12px}
+.v48-homecard #homeZone .pub-map{min-height:300px}
+.v48-homecard .pub-tip{max-width:260px}
+.v48-mini-tools{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+.v48-mini-tools .btn{padding:4px 10px;min-height:30px}
+.advisor-row.v48-sel{cursor:pointer;border-radius:12px;transition:background .15s,opacity .15s;padding-left:6px;padding-right:6px}
+.advisor-row.v48-sel:hover{background:#f2f6fc}
+.advisor-row.v48-sel.is-on{background:#eaf1ff;box-shadow:inset 3px 0 #3154e9}
+.advisor-row.v48-sel.is-dim{opacity:.45}
+.advisor-row .pub-badge{flex:none}
+
+/* งานรอตรวจ */
+.v48-pending{margin-top:17px;border-left:4px solid #f2b45a}
+.v48-pend-sum{display:grid;gap:6px;margin-bottom:10px}
+.v48-pend-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.v48-pend-list li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8}
+.v48-pend-list li>div{min-width:0}
+.v48-pend-empty{padding:6px 0 10px}
+
+/* สถานะการส่งงาน */
+.v48-status-top{display:grid;gap:12px}
+.v48-status-sum{display:grid;gap:10px}
+.v48-filters{display:flex;flex-wrap:wrap;gap:6px}
+.v48-filters .pub-chip b{margin-left:4px}
+.v48-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.v48-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.v48-toolbar input[type=search]{flex:1 1 240px;min-width:0}
+.v48-toolbar select{flex:0 1 240px}
+.v48-tablecard{margin-top:17px}
+.v48-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.v48-table th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.v48-table td{padding:9px 8px;border-bottom:1px solid #edf2f8;vertical-align:top}
+.v48-table .r{text-align:right;white-space:nowrap}
+.v48-table tr:hover td{background:#fafcff}
+.v48-dots{display:inline-flex;flex-wrap:wrap;gap:3px;max-width:230px}
+.v48-dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:#dfe5ee}
+.v48-dot.sub{background:#5b8def}
+.v48-dot.rev{background:#14a37f}
+.v48-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.v48-legend span{display:inline-flex;align-items:center;gap:6px}
+.v48-warn{color:#a4640e}
+
+/* รหัสเข้าใช้งาน */
+.v48-acct-top{display:grid;gap:14px}
+.v48-acct-kpis{margin:0}
+.v48-acct-note{margin:0}
+.v48-table code{font-size:12.5px;background:#f2f5fa;padding:2px 6px;border-radius:6px}
+
+/* ประวัติการใช้งาน */
+.v48-audit-time{float:right;color:#8192a9}
+.v48-toolbar .btn.danger{margin-left:auto}
+
+/* ตราสัญลักษณ์ */
+.v48-brand-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:22px;align-items:start}
+.v48-brand-grid input[type=color]{height:44px;padding:4px;cursor:pointer}
+.v48-brand-side{display:grid;gap:10px}
+.v48-brand-preview{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.v48-pv-bar{display:flex;gap:12px;align-items:center;padding:16px;color:#fff}
+.v48-pv-bar b{display:block;font:700 20px/1.2 Outfit,'IBM Plex Sans Thai',sans-serif}
+.v48-pv-bar small{display:block;color:#ffffffaa;font-size:10px;letter-spacing:1.5px}
+.v48-pv-body{display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--bg)}
+
+/* ใบแจกรหัส (พิมพ์) */
+.print-slips{display:none}
+@media print{
+  body.printing-slips>*:not(#printSlips){display:none!important}
+  body.printing-slips{background:#fff!important}
+  body.printing-slips::before{display:none!important}
+  body.printing-slips #printSlips{display:grid!important;grid-template-columns:1fr 1fr;gap:10mm;padding:0}
+  .slip{border:1px dashed #8a99ad;border-radius:8px;padding:6mm;break-inside:avoid;font-size:11pt;color:#111}
+  .slip-head{display:flex;align-items:center;gap:8px;margin-bottom:4mm}
+  .slip-head span:last-child{margin-left:auto;font-size:9pt;color:#555}
+  .slip-head .mark{width:28px;height:28px;font-size:16px;border-radius:8px;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slip-name{font-weight:700;font-size:13pt}
+  .slip-sub{font-size:9pt;color:#444;margin-bottom:3mm}
+  .slip table{width:100%;border-collapse:collapse;margin:2mm 0}
+  .slip th{text-align:left;font-weight:400;color:#555;width:32%;padding:1.5mm 0}
+  .slip td{font-weight:700;padding:1.5mm 0;word-break:break-all}
+  .slip code{font-size:13pt;letter-spacing:.5px}
+  .slip p{font-size:8.5pt;color:#555;margin:0}
+}
+
+@media (max-width:900px){
+  .v48-brand-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .v48-pend-list li{flex-direction:column;align-items:stretch}
+  .v48-audit-time{float:none;display:block}
+  .v48-dots{max-width:160px}
+}
+
+/* ความกว้างคอลัมน์ตารางสถานะ */
+.v48-table td:nth-child(2){min-width:170px}
+.v48-table td:nth-child(3){min-width:150px}
+.v48-dots{max-width:130px}
+.v48-table .btn,.v48-pend-list .btn{white-space:nowrap}
+.v48-brand label.check{display:flex;flex-direction:row;gap:8px;align-items:center}
+.v48-brand label.check input{width:auto;min-height:0}

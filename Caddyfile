@@ -1,0 +1,13 @@
+# Caddy ทำ HTTPS ให้ระบบ ค่าทั้งสองมาจากไฟล์ .env
+#   MATHSCOPE_DOMAIN  ชื่อโดเมนของระบบ
+#   MATHSCOPE_TLS     อีเมลผู้ดูแล = ขอใบรับรองฟรีจาก Let's Encrypt อัตโนมัติ (ต้องชี้ DNS มาที่เซิร์ฟเวอร์ และเปิดพอร์ต 80/443 จากอินเทอร์เน็ต)
+#                     internal     = ใช้ใบรับรองที่ Caddy ออกเอง สำหรับเครือข่ายภายในที่ขอแบบแรกไม่ได้ (เบราว์เซอร์จะเตือนจนกว่าจะติดตั้งใบรับรองราก)
+# ถ้ามหาวิทยาลัยมีใบรับรองของตนเอง ดูขั้นตอนใน DEPLOY_TH.md
+{$MATHSCOPE_DOMAIN} {
+	tls {$MATHSCOPE_TLS}
+	encode gzip
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy mathscope:8765
+}

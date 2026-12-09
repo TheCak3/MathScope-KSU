@@ -1,0 +1,78 @@
+/* MathScope v4.11 · สถานะเรียลไทม์ ไม่มีหลักฐาน ปรับรายชื่อระหว่างภาคเรียน ดาวน์โหลดทั้งหมด */
+
+/* สถานะรายสาย */
+.v411-idle{background:#f1f3f7;color:#5b6b80;border-color:#dfe4ec}
+.v411-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.v411-pill{display:inline-flex;gap:6px;align-items:center;padding:5px 11px;border-radius:99px;font-size:12px;border:1px solid #dfe7f1;background:#f8fafd;color:#40546e}
+.v411-pill b{font:800 14px Outfit,'IBM Plex Sans Thai',sans-serif}
+.v411-pill-idle{background:#f3f4f7}
+.v411-pill-run{background:#fff7e6;border-color:#f3dba6;color:#8a5600}
+.v411-pill-ready{background:#eef3ff;border-color:#c9d8fb;color:#2847b8}
+.v411-pill-sent{background:#e8f7f0;border-color:#bfe6d3;color:#05664f}
+.v411-pill-req{background:#fff1d1;border-color:#f0d79c;color:#8a5600}
+.v411-prog{margin:2px 0 6px;height:7px}
+.v411-prog-cell{min-width:210px}
+.v411-prog-cell .small{line-height:1.5}
+.v411-line-idle td:first-child{box-shadow:inset 3px 0 0 #c5cdd9}
+.v411-line-run td:first-child{box-shadow:inset 3px 0 0 #e2a72e}
+.v411-line-ready td:first-child{box-shadow:inset 3px 0 0 var(--blue,#3154e9)}
+.v411-line-sent td:first-child{box-shadow:inset 3px 0 0 #12a37a}
+.v411-live{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+.v411-dot-live{width:8px;height:8px;border-radius:50%;background:#12a37a;box-shadow:0 0 0 0 #12a37a66;animation:v411pulse 2s infinite}
+@keyframes v411pulse{0%{box-shadow:0 0 0 0 #12a37a66}70%{box-shadow:0 0 0 7px #12a37a00}100%{box-shadow:0 0 0 0 #12a37a00}}
+@media (prefers-reduced-motion:reduce){.v411-dot-live{animation:none}}
+
+/* หน้าสถานะ: ตารางกว้างให้เลื่อนในการ์ด ไม่ดันหน้าทั้งหน้าให้ล้นจอ */
+.v48-status-top{grid-template-columns:minmax(0,1fr)}
+.v48-status-top>*{min-width:0}
+.v410-line-host,.v410-line{min-width:0}
+
+.navbtn .nav-badge{cursor:pointer}
+
+/* แจ้งว่าไม่มีหลักฐาน */
+.v411-chip-none{background:#eef1f6;color:#44556c;border-color:#d7dee8}
+.v411-none{display:grid;gap:6px;padding:10px 12px;border:1px dashed #c3cedc;border-radius:12px;background:#f7f9fc}
+.v410-sitem.is-none .rubric-top{background:#f8f9fb}
+.v411-or{align-self:center;padding:0 2px}
+.v411-nonebtn{border:1px dashed #b9c6d8}
+.v411-none-staff{display:grid;gap:5px;justify-items:start;padding:9px 11px;border-radius:12px;background:#f5f7fa;border:1px dashed #c8d3e0}
+.v48-dot.nil{background:repeating-linear-gradient(135deg,#d5dce6 0 2px,#f4f6f9 2px 4px);border:1px solid #b8c3d2}
+
+/* นักศึกษา: สถานะการประเมิน */
+.v411-eval{display:grid;gap:2px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid #dfe7f1;background:#f6f8fb;text-align:center}
+.v411-eval strong{font-size:18px;line-height:1.35}
+.v411-eval.is-idle{background:#f4f5f8;color:#4d5d72}
+.v411-eval.is-run{background:#fff7e6;border-color:#f3dba6;color:#7a4b00}
+.v411-eval.is-done{background:#e8f7f0;border-color:#bfe6d3;color:#05664f}
+.v411-evsteps{list-style:none;margin:10px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:11px;text-align:center;color:#8a99ad}
+.v411-evsteps li{padding:6px 4px;border-radius:8px;background:#f3f5f9;line-height:1.35}
+.v411-evsteps li.is-past{background:#e9eef5;color:#5b6b80}
+.v411-evsteps li.is-on{background:var(--blue,#3154e9);color:#fff;font-weight:700}
+
+/* ผู้ดูแล: ปรับรายชื่อระหว่างภาคเรียน */
+.v411-mt{display:grid;gap:14px;margin-top:6px}
+.v411-mt-note a{font-weight:700}
+.v411-mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.v411-box{display:grid;gap:9px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0}
+.v411-box h4{font-size:15px}
+.v411-box label{min-width:0}
+.v411-picklist{display:grid;gap:2px;max-height:300px;overflow:auto;padding:6px 8px;border:1px solid #e3ebf5;border-radius:12px;background:#f9fbfe}
+.v411-picklist .checkline{padding:4px 2px}
+.v411-all{border-bottom:1px solid #e3ebf5;padding-bottom:6px!important;margin-bottom:2px}
+.v411-seg{display:flex;flex-wrap:wrap;gap:6px}
+.v411-seg label{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border:1px solid #dfe7f1;border-radius:99px;font-size:13px;cursor:pointer;background:#f8fafd}
+.v411-seg label:has(input:checked){border-color:var(--blue,#3154e9);background:#eef3ff;font-weight:700}
+.v411-seg input{margin:0}
+.v411-wd-info{display:flex;flex-wrap:wrap;gap:8px}
+.v411-wd-info span{padding:6px 10px;border-radius:10px;background:#f4f6fa;font-size:12px}
+.v411-dim td{opacity:.72}
+.v411-box .scroll-table td .row-actions{flex-wrap:wrap}
+
+/* ดาวน์โหลดทั้งหมด */
+.v411-dl{margin-top:17px}
+.v411-dl-list{margin:12px 0 10px;padding-left:20px;display:grid;gap:4px;line-height:1.6}
+
+@media (max-width:650px){
+  .v411-prog-cell{min-width:170px}
+  .v411-mt-grid{grid-template-columns:1fr}
+}

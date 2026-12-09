@@ -1,0 +1,13 @@
+# ข้อมูลจริงและค่าลับ ห้ามขึ้น Git
+.env
+data/
+backups/
+certs/
+real-data/
+*.db
+*.db-shm
+*.db-wal
+*.zip
+__pycache__/
+.venv/
+.pytest_cache/
